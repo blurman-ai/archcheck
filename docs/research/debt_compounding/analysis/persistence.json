@@ -1,0 +1,42 @@
+[
+  {
+    "outcome": "complexity",
+    "pairs": 179,
+    "between_sd": 0.23498855787969697,
+    "within_dev_sd": 0.03723229819669594,
+    "median_abs_diff": 0.006996455408283697,
+    "corr_w0_w1": 0.9510241270344155
+  },
+  {
+    "outcome": "satd",
+    "pairs": 179,
+    "between_sd": 0.3771212073251242,
+    "within_dev_sd": 0.03483257296241474,
+    "median_abs_diff": 0.009775684982403693,
+    "corr_w0_w1": 0.9837166774982469
+  },
+  {
+    "outcome": "clone",
+    "pairs": 138,
+    "between_sd": 0.10352746986492083,
+    "within_dev_sd": 0.012275829730799208,
+    "median_abs_diff": 0.004506427884702478,
+    "corr_w0_w1": 0.9728351704570057
+  },
+  {
+    "outcome": "structural",
+    "pairs": 179,
+    "between_sd": 0.6687502288670162,
+    "within_dev_sd": 0.1008820136198714,
+    "median_abs_diff": 0.010168147638180525,
+    "corr_w0_w1": 0.9556127160310087
+  },
+  {
+    "outcome": "total",
+    "pairs": 179,
+    "between_sd": 0.41830069773636824,
+    "within_dev_sd": 0.06401422479990199,
+    "median_abs_diff": 0.019435867142652774,
+    "corr_w0_w1": 0.9542962492728816
+  }
+]

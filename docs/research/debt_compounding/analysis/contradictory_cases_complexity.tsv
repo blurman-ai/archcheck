@@ -1,0 +1,11 @@
+kind	slug	wave	role	stock	future_rate	events	kloc	size_kloc	commits
+high_stock_low_drift	dxx-rebirth_dxx-rebirth	0	control	0.7687304121577672	0.0	0.0	2.1068	186.021	65.0
+high_stock_low_drift	aitjcize_esp32-photoframe	1	control	0.753844607498241	0.5431542690600781	4.1	7.5485	19.898	86.0
+high_stock_low_drift	tomato64_tomato64	1	control	0.689129642513998	0.5574136008918616	1.0	1.7940000000000003	150.915	127.0
+high_stock_low_drift	AcademySoftwareFoundation_MaterialX	0	control	0.6862414219822253	0.6074104069649727	3.0	4.938999999999999	88.89	31.0
+low_stock_high_drift	Geode-solutions_OpenGeode	0	adopter	0.07099877527112658	7.465870307167236	14.0	1.8751999999999998	112.678	68.0
+low_stock_high_drift	leejet_stable-diffusion.cpp	0	control	0.006182775200476486	7.132459970887919	53.900000000000006	7.557	3881.752	99.60000000000001
+low_stock_high_drift	tier4_scenario_simulator_v2	0	adopter	0.05371146202599635	6.3385905370333395	12.7	2.0036	74.472	269.90000000000003
+low_stock_high_drift	syslog-ng_syslog-ng	0	adopter	0.10019638491443228	6.186333556398246	41.6	6.724499999999999	199.608	182.0
+low_stock_high_drift	tier4_scenario_simulator_v2	1	adopter	0.07967281032559621	5.349259932485069	10.3	1.9255000000000002	75.308	162.20000000000002
+low_stock_high_drift	numaes_protoCore	0	adopter	0.0	5.263838592860838	40.7	7.732	4.763	39.1

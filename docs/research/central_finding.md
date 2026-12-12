@@ -208,3 +208,24 @@ _Primary sources read directly: agent_drift_within_repo.md, drift_outcome_linkag
 boolean_state_agentic_vs_not.md, drift_layers_overview_2026.md. The remaining numbers come from research docs
 and experiments reports via structured extraction (6-cluster run, 96 probes,
 28 survived / 30 died). Linked to [JOURNEY.md](../JOURNEY.md) — there the same conclusion appears as a path and its reversals._
+
+## 14. Baseline debt predicts gross drift, but not net compounding
+
+A two-wave snapshot study of 180 repositories measured debt directly on exact baseline trees, excluding
+vendored/generated/build-output code where the existing authored-scope filter recognizes it. Baseline stock strongly
+predicts subsequent gross architectural drift per added C/C++ KLOC: adjusted IQR multipliers are **1.93** for
+complexity (95% CI 1.63–2.28), **2.12** for SATD (1.84–2.46), and **1.52** for a clipped composite non-clone endpoint
+(1.21–1.91). Complexity dose-response is monotone (adjusted Q4/Q1 **3.51**), while SATD is threshold-like (Q4/Q1
+**8.28**).
+
+The compounding interpretation is nevertheless not supported as a net-accumulation law. Stock is extremely persistent
+across ten weeks (wave correlations 0.95–0.98); within-repository variation is small; lagged count effects attenuate
+(complexity 1.38, CI 0.93–2.04; SATD 1.10, CI 0.85–1.43); and net density does not accelerate upward. Median
+complexity-density change is zero, SATD density slightly declines, clone share is stable, and high-baseline
+repositories do not show larger positive net density growth. Gross additions often coexist with flat or declining
+stock because remediation/removal is common.
+
+The defensible statement is therefore narrower: existing debt is a durable risk marker and exposure surface for future
+violation-producing work, especially complexity and possibly rare structural events, but the data do not show a
+universal self-accelerating debt spiral. AI-attribution interactions are ecological and underpowered; they show no
+robust modification of the debt/drift relation. _Source: docs/research/debt_compounding.md._

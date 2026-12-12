@@ -1,0 +1,108 @@
+{
+  "repos": 179,
+  "distributions": {
+    "complexity_net": {
+      "p25": 0.0,
+      "median": 1.0,
+      "p75": 5.0,
+      "positive_frac": 0.6089385474860335,
+      "negative_frac": 0.16759776536312848
+    },
+    "satd_net": {
+      "p25": -1.0,
+      "median": 0.0,
+      "p75": 2.0,
+      "positive_frac": 0.36312849162011174,
+      "negative_frac": 0.3743016759776536
+    },
+    "complexity_density_change": {
+      "p25": -0.008442836581729063,
+      "median": 0.0,
+      "p75": 0.011748268949819896,
+      "positive_frac": 0.49162011173184356,
+      "negative_frac": 0.49162011173184356
+    },
+    "satd_density_change": {
+      "p25": -0.03997265365784475,
+      "median": -0.003305399181724733,
+      "p75": 0.00020134165964665052,
+      "positive_frac": 0.2737430167597765,
+      "negative_frac": 0.6703910614525139
+    },
+    "edge_density_change": {
+      "p25": -0.007114762695568544,
+      "median": 0.008204294945775903,
+      "p75": 0.06389837430162792,
+      "positive_frac": 0.6033519553072626,
+      "negative_frac": 0.36312849162011174
+    },
+    "clone_share_change": {
+      "p25": -0.005296293274787214,
+      "median": -6.977598854396305e-05,
+      "p75": 0.0057687990802280376,
+      "positive_frac": 0.4782608695652174,
+      "negative_frac": 0.5072463768115942
+    },
+    "size_growth": {
+      "p25": 0.0045569635811648634,
+      "median": 0.019437872956463487,
+      "p75": 0.07541140170437854,
+      "positive_frac": 0.8379888268156425,
+      "negative_frac": 0.16201117318435754
+    }
+  },
+  "baseline_tertiles": {
+    "complexity": [
+      {
+        "tertile": 1,
+        "n": 59,
+        "median_density_change": 0.0017461529659834607,
+        "positive_frac": 0.5932203389830508,
+        "stock_min": 0.0,
+        "stock_max": 0.1979097363168577
+      },
+      {
+        "tertile": 2,
+        "n": 60,
+        "median_density_change": -0.0004884530997598807,
+        "positive_frac": 0.43333333333333335,
+        "stock_min": 0.20579063177723955,
+        "stock_max": 0.500848896434635
+      },
+      {
+        "tertile": 3,
+        "n": 60,
+        "median_density_change": -0.0021481137930709493,
+        "positive_frac": 0.45,
+        "stock_min": 0.5014625992478061,
+        "stock_max": 2.543823134915129
+      }
+    ],
+    "satd": [
+      {
+        "tertile": 1,
+        "n": 59,
+        "median_density_change": -0.00029752826926700195,
+        "positive_frac": 0.2711864406779661,
+        "stock_min": 0.0,
+        "stock_max": 0.2369984150730992
+      },
+      {
+        "tertile": 2,
+        "n": 60,
+        "median_density_change": -0.004459677833643871,
+        "positive_frac": 0.3,
+        "stock_min": 0.23699978568533234,
+        "stock_max": 0.5382216523404727
+      },
+      {
+        "tertile": 3,
+        "n": 60,
+        "median_density_change": -0.028057590140331823,
+        "positive_frac": 0.25,
+        "stock_min": 0.5626846725761891,
+        "stock_max": 7.772109719860532
+      }
+    ]
+  }
+}

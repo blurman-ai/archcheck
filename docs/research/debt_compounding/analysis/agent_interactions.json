@@ -1,0 +1,74 @@
+[
+  {
+    "outcome": "complexity",
+    "n": 359,
+    "agent_windows": 91,
+    "interaction_beta": 0.03752929841536537,
+    "interaction_se": 0.15430209230503705,
+    "interaction_irr": 1.0382424154937564,
+    "lo": 0.7672805240984053,
+    "hi": 1.404893359696513,
+    "dispersion": 18.07239285745971,
+    "status": "estimated"
+  },
+  {
+    "outcome": "structural",
+    "n": 359,
+    "agent_windows": 91,
+    "interaction_beta": 0.575321577493762,
+    "interaction_se": 0.3707422674208045,
+    "interaction_irr": 1.777702103993208,
+    "lo": 0.8595611878411927,
+    "hi": 3.676555916256357,
+    "dispersion": 5.541066076624599,
+    "status": "estimated"
+  },
+  {
+    "outcome": "cross_area",
+    "n": 359,
+    "agent_windows": 91,
+    "interaction_beta": 1.2139275841244008,
+    "interaction_se": 0.8116762704150517,
+    "interaction_irr": 3.3666816448158174,
+    "lo": 0.6859449475310031,
+    "hi": 16.523986856871545,
+    "dispersion": 271.74381550369634,
+    "status": "estimated"
+  },
+  {
+    "outcome": "satd",
+    "n": 359,
+    "agent_windows": 91,
+    "interaction_beta": -0.27335477461522273,
+    "interaction_se": 0.17029577072298407,
+    "interaction_irr": 0.760822819119873,
+    "lo": 0.5449100819206953,
+    "hi": 1.0622878550038561,
+    "dispersion": 24.558559623240335,
+    "status": "estimated"
+  },
+  {
+    "outcome": "clone",
+    "n": 277,
+    "agent_windows": 75,
+    "interaction_beta": 15.435412552293649,
+    "interaction_se": 5.849769587142842,
+    "interaction_irr": 5052595.109325616,
+    "lo": 52.97733398896453,
+    "hi": 481879993132.51404,
+    "dispersion": 9029703281697518.0,
+    "status": "numerically_unstable"
+  },
+  {
+    "outcome": "total",
+    "n": 359,
+    "agent_windows": 91,
+    "interaction_beta": -0.11630581063799844,
+    "interaction_se": 0.10668842672943413,
+    "interaction_irr": 0.8902029481357566,
+    "lo": 0.7222274752574482,
+    "hi": 1.0972461115344696,
+    "dispersion": 38.23430064359987,
+    "status": "estimated"
+  }
+]
