@@ -1,0 +1,23 @@
+{
+ "n_modules": 776,
+ "contrast": {
+  "repos_used": 1,
+  "pos": 1,
+  "neg": 0,
+  "tie": 0,
+  "p_sign": 1.0,
+  "median_delta": 0.0007585335018963338
+ },
+ "deltas": [
+  [
+   "MeshInspector_MeshLib",
+   0.0007585335018963338,
+   0.0,
+   0.0007585335018963338,
+   1,
+   1
+  ]
+ ],
+ "remediated_rate": 0.6538511834706421,
+ "stable_rate": 0.2905003736891171
+}

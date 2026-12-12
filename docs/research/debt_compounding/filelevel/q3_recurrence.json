@@ -1,0 +1,410 @@
+{
+ "repos": 50,
+ "remediated_files": 21,
+ "recurred": 1,
+ "still_clean": 20,
+ "control_emergence": 55,
+ "control_files": 48791,
+ "details": [
+  {
+   "slug": "ARM-software_lavatube",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 31,
+   "control_emergence": 0
+  },
+  {
+   "slug": "ApexMarkdown_apex",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 55,
+   "control_emergence": 1
+  },
+  {
+   "slug": "AtomiJD_jdBasic",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 31,
+   "control_emergence": 2
+  },
+  {
+   "slug": "BLAST-WarpX_warpx",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 201,
+   "control_emergence": 0
+  },
+  {
+   "slug": "Bipto_Nexus",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 395,
+   "control_emergence": 1
+  },
+  {
+   "slug": "Filoppi_Luma-Framework",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 83,
+   "control_emergence": 0
+  },
+  {
+   "slug": "GooberRF_alpinefaction",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 336,
+   "control_emergence": 4
+  },
+  {
+   "slug": "HuXin0817_Dots-and-Boxes",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 25,
+   "control_emergence": 0
+  },
+  {
+   "slug": "IntelPython_dpnp",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 256,
+   "control_emergence": 0
+  },
+  {
+   "slug": "LizardByte_Sunshine",
+   "remediated": 1,
+   "recurred": 0,
+   "still_clean": 1,
+   "control": 125,
+   "control_emergence": 1
+  },
+  {
+   "slug": "MIPS_newlib",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 3599,
+   "control_emergence": 0
+  },
+  {
+   "slug": "MeshInspector_MeshLib",
+   "remediated": 6,
+   "recurred": 0,
+   "still_clean": 6,
+   "control": 1303,
+   "control_emergence": 2
+  },
+  {
+   "slug": "Mudlet_Mudlet",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 245,
+   "control_emergence": 0
+  },
+  {
+   "slug": "NVIDIA_Fuser",
+   "remediated": 1,
+   "recurred": 0,
+   "still_clean": 1,
+   "control": 472,
+   "control_emergence": 3
+  },
+  {
+   "slug": "OgguaX_Tickernel",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 73,
+   "control_emergence": 1
+  },
+  {
+   "slug": "Open-CMSIS-Pack_devtools",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 263,
+   "control_emergence": 0
+  },
+  {
+   "slug": "OpenChemistry_avogadrolibs",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 594,
+   "control_emergence": 0
+  },
+  {
+   "slug": "OpenDataPlane_odp-dpdk",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 952,
+   "control_emergence": 0
+  },
+  {
+   "slug": "Phobos-developers_Phobos",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 263,
+   "control_emergence": 0
+  },
+  {
+   "slug": "PixelRoot32-Game-Engine_PixelRoot32-Game-Engine",
+   "remediated": 1,
+   "recurred": 0,
+   "still_clean": 1,
+   "control": 306,
+   "control_emergence": 0
+  },
+  {
+   "slug": "Porcupine-Factory_FirstPersonController",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 28,
+   "control_emergence": 1
+  },
+  {
+   "slug": "RTEMS_rtems",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 8078,
+   "control_emergence": 0
+  },
+  {
+   "slug": "TomWhitwell_Workshop_Computer",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 269,
+   "control_emergence": 0
+  },
+  {
+   "slug": "actor-framework_actor-framework",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 910,
+   "control_emergence": 0
+  },
+  {
+   "slug": "autowarefoundation_autoware_universe",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 2317,
+   "control_emergence": 0
+  },
+  {
+   "slug": "bylins_mud",
+   "remediated": 2,
+   "recurred": 0,
+   "still_clean": 2,
+   "control": 746,
+   "control_emergence": 2
+  },
+  {
+   "slug": "cagnulein_qdomyos-zwift",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 695,
+   "control_emergence": 1
+  },
+  {
+   "slug": "carbon-language_carbon-lang",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 542,
+   "control_emergence": 1
+  },
+  {
+   "slug": "category-labs_monad",
+   "remediated": 1,
+   "recurred": 0,
+   "still_clean": 1,
+   "control": 494,
+   "control_emergence": 1
+  },
+  {
+   "slug": "deadvoxelx_ThatModdedRepo",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 12660,
+   "control_emergence": 2
+  },
+  {
+   "slug": "defold_defold",
+   "remediated": 2,
+   "recurred": 0,
+   "still_clean": 2,
+   "control": 1624,
+   "control_emergence": 3
+  },
+  {
+   "slug": "diffscope_diffscope-project",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 348,
+   "control_emergence": 0
+  },
+  {
+   "slug": "ekollof_xepher",
+   "remediated": 2,
+   "recurred": 0,
+   "still_clean": 2,
+   "control": 89,
+   "control_emergence": 1
+  },
+  {
+   "slug": "infiniflow_infinity",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 727,
+   "control_emergence": 1
+  },
+  {
+   "slug": "kernelwernel_VMAware",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 2,
+   "control_emergence": 0
+  },
+  {
+   "slug": "live-clones_eigen",
+   "remediated": 2,
+   "recurred": 0,
+   "still_clean": 2,
+   "control": 1174,
+   "control_emergence": 4
+  },
+  {
+   "slug": "ml-explore_mlx",
+   "remediated": 1,
+   "recurred": 0,
+   "still_clean": 1,
+   "control": 377,
+   "control_emergence": 0
+  },
+  {
+   "slug": "munich-quantum-toolkit_core",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 193,
+   "control_emergence": 0
+  },
+  {
+   "slug": "nntrainer_nntrainer",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 606,
+   "control_emergence": 0
+  },
+  {
+   "slug": "nomadsinteractive_ark",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 1004,
+   "control_emergence": 0
+  },
+  {
+   "slug": "oneapi-src_unified-runtime",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 350,
+   "control_emergence": 0
+  },
+  {
+   "slug": "open-telemetry_opentelemetry-dotnet-instrumentation",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 432,
+   "control_emergence": 0
+  },
+  {
+   "slug": "rany2_openwrt",
+   "remediated": 1,
+   "recurred": 0,
+   "still_clean": 1,
+   "control": 626,
+   "control_emergence": 0
+  },
+  {
+   "slug": "rockowitz_ddcutil",
+   "remediated": 1,
+   "recurred": 1,
+   "still_clean": 0,
+   "control": 334,
+   "control_emergence": 1
+  },
+  {
+   "slug": "spicelang_spice",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 148,
+   "control_emergence": 2
+  },
+  {
+   "slug": "stellar_stellar-core",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 544,
+   "control_emergence": 1
+  },
+  {
+   "slug": "syslog-ng_syslog-ng",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 1297,
+   "control_emergence": 3
+  },
+  {
+   "slug": "taedlar_neolith",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 146,
+   "control_emergence": 1
+  },
+  {
+   "slug": "tksuoran_erhe",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 1249,
+   "control_emergence": 14
+  },
+  {
+   "slug": "ton-blockchain_ton",
+   "remediated": 0,
+   "recurred": 0,
+   "still_clean": 0,
+   "control": 1174,
+   "control_emergence": 1
+  }
+ ]
+}

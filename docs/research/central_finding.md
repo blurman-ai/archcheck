@@ -229,3 +229,16 @@ The defensible statement is therefore narrower: existing debt is a durable risk 
 violation-producing work, especially complexity and possibly rare structural events, but the data do not show a
 universal self-accelerating debt spiral. AI-attribution interactions are ecological and underpowered; they show no
 robust modification of the debt/drift relation. _Source: docs/research/debt_compounding.md._
+
+## 15. File-level mechanism: debt persists, reproduces locally, and density lies
+
+The file/module-level follow-up ([debt_compounding_filelevel.md](debt_compounding_filelevel.md)) explains
+*why* repo-level density looked stable. Across 170 repos: **96.2% of complexity violations persist** over
+10 weeks; only 2.0% are resolved in place. Density declines are mostly **dilution** — in 46 of 66 repos
+with falling density the violation count did not fall at all. Meanwhile debt compounds locally: files with
+baseline violations attract new ones at **~14×** the rate of clean files at comparable churn (within-repo
+p = 2·10⁻⁶), and new files born into dirty modules carry violations several times more often even with
+repository fixed effects (OR ≈ 4.7). But degradation does **not** spread along include edges — direct
+neighbors of dirty files show *less* emergence, a robust inverse sign (p = 4·10⁻¹⁰). Compounding is real
+at file/module granularity; the include graph is the wrong contagion substrate; and any density-based
+"no net accumulation" reading is a denominator artifact.
