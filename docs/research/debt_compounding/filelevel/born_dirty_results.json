@@ -1,0 +1,604 @@
+{
+ "coverage": {
+  "row_statuses": {
+   "ok": 563,
+   "no_addition_found": 5
+  },
+  "scored": 563,
+  "pure": 320,
+  "suspect_excluded": 243
+ },
+ "raw_all_scored": {
+  "n": 563,
+  "born_high": 521,
+  "born_high_share": 0.9253996447602132,
+  "grown_dirty": 42,
+  "birth_cx_max_median": 77.0,
+  "birth_cx_max_q90": 294.8,
+  "endpoint_cx_max_median": 80.0,
+  "age_days_median": 25.98792824074074
+ },
+ "pure_subset": {
+  "n": 320,
+  "born_high": 278,
+  "born_high_share": 0.86875,
+  "grown_dirty": 42,
+  "birth_cx_max_median": 70.5,
+  "birth_cx_max_q90": 197.20000000000005,
+  "endpoint_cx_max_median": 72.0,
+  "age_days_median": 26.045833333333334
+ },
+ "suspect_subset": {
+  "n": 243,
+  "born_high": 243,
+  "born_high_share": 1.0,
+  "grown_dirty": 0,
+  "birth_cx_max_median": 94.0,
+  "birth_cx_max_q90": 409.4000000000002,
+  "endpoint_cx_max_median": 94.0,
+  "age_days_median": 25.98792824074074
+ },
+ "impurity_counts": {
+  "test_tree_camel_suffix": 1,
+  "embedded_lua_core": 2,
+  "embedded_stm32_hal": 31,
+  "embedded_fatfs": 1,
+  "imported_microsoft_d3dx12": 5,
+  "embedded_mbedtls": 19,
+  "embedded_binutils_sdbinutils": 184
+ },
+ "pure_by_age": [
+  {
+   "band": "0-7",
+   "n": 61,
+   "born_high": 55,
+   "born_high_share": 0.9016393442622951,
+   "grown_dirty": 6,
+   "birth_cx_max_median": 76.0,
+   "birth_cx_max_q90": 241.0,
+   "endpoint_cx_max_median": 85.0,
+   "age_days_median": 2.3460069444444445
+  },
+  {
+   "band": "7-14",
+   "n": 24,
+   "born_high": 22,
+   "born_high_share": 0.9166666666666666,
+   "grown_dirty": 2,
+   "birth_cx_max_median": 72.0,
+   "birth_cx_max_q90": 138.9,
+   "endpoint_cx_max_median": 74.5,
+   "age_days_median": 11.680399305555556
+  },
+  {
+   "band": "14-30",
+   "n": 99,
+   "born_high": 87,
+   "born_high_share": 0.8787878787878788,
+   "grown_dirty": 12,
+   "birth_cx_max_median": 65.0,
+   "birth_cx_max_q90": 200.60000000000002,
+   "endpoint_cx_max_median": 65.0,
+   "age_days_median": 26.045833333333334
+  },
+  {
+   "band": "30-inf",
+   "n": 136,
+   "born_high": 114,
+   "born_high_share": 0.8382352941176471,
+   "grown_dirty": 22,
+   "birth_cx_max_median": 67.5,
+   "birth_cx_max_q90": 164.0,
+   "endpoint_cx_max_median": 73.5,
+   "age_days_median": 51.307297453703704
+  }
+ ],
+ "raw_by_age": [
+  {
+   "band": "0-7",
+   "n": 93,
+   "born_high": 87,
+   "born_high_share": 0.9354838709677419,
+   "grown_dirty": 6,
+   "birth_cx_max_median": 74.0,
+   "birth_cx_max_q90": 242.6,
+   "endpoint_cx_max_median": 83.0,
+   "age_days_median": 3.967604166666667
+  },
+  {
+   "band": "7-14",
+   "n": 25,
+   "born_high": 23,
+   "born_high_share": 0.92,
+   "grown_dirty": 2,
+   "birth_cx_max_median": 72.0,
+   "birth_cx_max_q90": 138.20000000000002,
+   "endpoint_cx_max_median": 72.0,
+   "age_days_median": 11.594201388888889
+  },
+  {
+   "band": "14-30",
+   "n": 304,
+   "born_high": 292,
+   "born_high_share": 0.9605263157894737,
+   "grown_dirty": 12,
+   "birth_cx_max_median": 84.5,
+   "birth_cx_max_q90": 369.79999999999995,
+   "endpoint_cx_max_median": 84.5,
+   "age_days_median": 25.98792824074074
+  },
+  {
+   "band": "30-inf",
+   "n": 141,
+   "born_high": 119,
+   "born_high_share": 0.8439716312056738,
+   "grown_dirty": 22,
+   "birth_cx_max_median": 66.0,
+   "birth_cx_max_q90": 165.0,
+   "endpoint_cx_max_median": 72.0,
+   "age_days_median": 52.21652777777778
+  }
+ ],
+ "pure_birth_bands": {
+  "birth_0_9": {
+   "n": 12,
+   "born_high_share": 0.0
+  },
+  "birth_10_24": {
+   "n": 9,
+   "born_high_share": 0.0
+  },
+  "birth_25_39": {
+   "n": 21,
+   "born_high_share": 0.0
+  },
+  "birth_40plus": {
+   "n": 278,
+   "born_high_share": 1.0
+  }
+ },
+ "pure_repo_shares_top": [
+  {
+   "slug": "infiniflow_infinity",
+   "n": 50,
+   "born_share": 0.94,
+   "median_age": 26.045833333333334
+  },
+  {
+   "slug": "zeroc-ice_ice",
+   "n": 23,
+   "born_share": 0.9130434782608695,
+   "median_age": 706.9136226851851
+  },
+  {
+   "slug": "ekollof_xepher",
+   "n": 15,
+   "born_share": 0.9333333333333333,
+   "median_age": 3.4100578703703706
+  },
+  {
+   "slug": "hdclark_Ygor",
+   "n": 15,
+   "born_share": 0.8666666666666667,
+   "median_age": 33.82542824074074
+  },
+  {
+   "slug": "AtomiJD_jdBasic",
+   "n": 14,
+   "born_share": 1.0,
+   "median_age": 1.026550925925926
+  },
+  {
+   "slug": "Filoppi_Luma-Framework",
+   "n": 9,
+   "born_share": 0.5555555555555556,
+   "median_age": 21.672083333333333
+  },
+  {
+   "slug": "PixelRoot32-Game-Engine_PixelRoot32-Game-Engine",
+   "n": 9,
+   "born_share": 0.8888888888888888,
+   "median_age": 32.950509259259256
+  },
+  {
+   "slug": "wazuh_wazuh",
+   "n": 9,
+   "born_share": 0.5555555555555556,
+   "median_age": 39.971550925925925
+  },
+  {
+   "slug": "OmarAglan_Baa",
+   "n": 8,
+   "born_share": 0.875,
+   "median_age": 16.663171296296298
+  },
+  {
+   "slug": "cx20_hello",
+   "n": 8,
+   "born_share": 1.0,
+   "median_age": 12.976458333333333
+  },
+  {
+   "slug": "autowarefoundation_autoware_universe",
+   "n": 7,
+   "born_share": 1.0,
+   "median_age": 7.213240740740741
+  },
+  {
+   "slug": "deadvoxelx_ThatModdedRepo",
+   "n": 7,
+   "born_share": 1.0,
+   "median_age": 58.149340277777775
+  },
+  {
+   "slug": "facebook_fboss",
+   "n": 7,
+   "born_share": 0.7142857142857143,
+   "median_age": 38.11729166666667
+  },
+  {
+   "slug": "fltk_fltk",
+   "n": 7,
+   "born_share": 1.0,
+   "median_age": 69.30114583333334
+  },
+  {
+   "slug": "TomWhitwell_Workshop_Computer",
+   "n": 6,
+   "born_share": 0.8333333333333334,
+   "median_age": 15.138900462962964
+  },
+  {
+   "slug": "syntalos_syntalos",
+   "n": 6,
+   "born_share": 0.8333333333333334,
+   "median_age": 8.693379629629629
+  },
+  {
+   "slug": "optiscaler_OptiScaler",
+   "n": 5,
+   "born_share": 1.0,
+   "median_age": 2.353310185185185
+  },
+  {
+   "slug": "sciapp_gr",
+   "n": 5,
+   "born_share": 1.0,
+   "median_age": 34.06440972222222
+  },
+  {
+   "slug": "vowstar_qsoc",
+   "n": 5,
+   "born_share": 0.6,
+   "median_age": 5.397025462962963
+  },
+  {
+   "slug": "ApexMarkdown_apex",
+   "n": 4,
+   "born_share": 0.75,
+   "median_age": 36.567650462962966
+  },
+  {
+   "slug": "Euro-Office_core",
+   "n": 4,
+   "born_share": 1.0,
+   "median_age": 48.73803240740741
+  },
+  {
+   "slug": "MeshInspector_MeshLib",
+   "n": 4,
+   "born_share": 1.0,
+   "median_age": 36.602158564814815
+  },
+  {
+   "slug": "OgguaX_Tickernel",
+   "n": 4,
+   "born_share": 0.5,
+   "median_age": 20.916626157407407
+  },
+  {
+   "slug": "mamedev_mame",
+   "n": 4,
+   "born_share": 1.0,
+   "median_age": 50.70590277777778
+  },
+  {
+   "slug": "mengchaoheng_DuctedFanUAV-Autopilot",
+   "n": 4,
+   "born_share": 1.0,
+   "median_age": 33.8830787037037
+  },
+  {
+   "slug": "nntrainer_nntrainer",
+   "n": 4,
+   "born_share": 1.0,
+   "median_age": 20.918993055555557
+  },
+  {
+   "slug": "oceanbase_seekdb",
+   "n": 4,
+   "born_share": 0.75,
+   "median_age": 14.977141203703704
+  },
+  {
+   "slug": "GNOME_gimp",
+   "n": 3,
+   "born_share": 1.0,
+   "median_age": 15.996203703703705
+  },
+  {
+   "slug": "RTEMS_rtems",
+   "n": 3,
+   "born_share": 1.0,
+   "median_age": 3.967604166666667
+  },
+  {
+   "slug": "bylins_mud",
+   "n": 3,
+   "born_share": 1.0,
+   "median_age": 27.599780092592592
+  }
+ ],
+ "pure_examples": {
+  "grown_dirty": [
+   {
+    "slug": "ekollof_xepher",
+    "path": "src/command/muc_admin.inl",
+    "birth_cx_max": 31,
+    "endpoint_cx_max": 466,
+    "birth_cx_sum": 92,
+    "endpoint_cx_sum": 527,
+    "age_days_at_wave1": 3.4100578703703706
+   },
+   {
+    "slug": "vowstar_qsoc",
+    "path": "src/cli/qsoccliparseagent.cpp",
+    "birth_cx_max": 12,
+    "endpoint_cx_max": 416,
+    "birth_cx_sum": 23,
+    "endpoint_cx_sum": 730,
+    "age_days_at_wave1": 9.857546296296297
+   },
+   {
+    "slug": "vowstar_qsoc",
+    "path": "src/agent/tool/qsoctoolweb.cpp",
+    "birth_cx_max": 30,
+    "endpoint_cx_max": 391,
+    "birth_cx_sum": 82,
+    "endpoint_cx_sum": 553,
+    "age_days_at_wave1": 1.318298611111111
+   },
+   {
+    "slug": "Filoppi_Luma-Framework",
+    "path": "Source/Games/Granblue Fantasy Relink/includes/postprocess.cpp",
+    "birth_cx_max": 9,
+    "endpoint_cx_max": 266,
+    "birth_cx_sum": 92,
+    "endpoint_cx_sum": 362,
+    "age_days_at_wave1": 21.672083333333333
+   },
+   {
+    "slug": "Filoppi_Luma-Framework",
+    "path": "Source/Games/Granblue Fantasy Relink/main.cpp",
+    "birth_cx_max": 35,
+    "endpoint_cx_max": 191,
+    "birth_cx_sum": 77,
+    "endpoint_cx_sum": 386,
+    "age_days_at_wave1": 67.28763888888889
+   },
+   {
+    "slug": "Filoppi_Luma-Framework",
+    "path": "Source/Games/Quantum Break/main.cpp",
+    "birth_cx_max": 2,
+    "endpoint_cx_max": 117,
+    "birth_cx_sum": 3,
+    "endpoint_cx_sum": 229,
+    "age_days_at_wave1": 16.387708333333332
+   },
+   {
+    "slug": "zeroc-ice_ice",
+    "path": "cpp/src/Slice/DocCommentParser.cpp",
+    "birth_cx_max": 1,
+    "endpoint_cx_max": 115,
+    "birth_cx_sum": 3,
+    "endpoint_cx_sum": 160,
+    "age_days_at_wave1": 264.8573611111111
+   },
+   {
+    "slug": "TomWhitwell_Workshop_Computer",
+    "path": "releases/82_Computer_Grids/GridsCard.cpp",
+    "birth_cx_max": 36,
+    "endpoint_cx_max": 107,
+    "birth_cx_sum": 127,
+    "endpoint_cx_sum": 252,
+    "age_days_at_wave1": 56.67730324074074
+   },
+   {
+    "slug": "ApexMarkdown_apex",
+    "path": "src/ast_man.c",
+    "birth_cx_max": 0,
+    "endpoint_cx_max": 102,
+    "birth_cx_sum": 0,
+    "endpoint_cx_sum": 468,
+    "age_days_at_wave1": 34.004756944444445
+   },
+   {
+    "slug": "OmarAglan_Baa",
+    "path": "src/preprocessor/preprocessor_expr_eval.c",
+    "birth_cx_max": 34,
+    "endpoint_cx_max": 97,
+    "birth_cx_sum": 99,
+    "endpoint_cx_sum": 212,
+    "age_days_at_wave1": 16.663171296296298
+   },
+   {
+    "slug": "infiniflow_infinity",
+    "path": "src/function/scalar/fixed_dimensional_encoding_impl.cpp",
+    "birth_cx_max": 27,
+    "endpoint_cx_max": 94,
+    "birth_cx_sum": 92,
+    "endpoint_cx_sum": 158,
+    "age_days_at_wave1": 26.045833333333334
+   },
+   {
+    "slug": "PixelRoot32-Game-Engine_PixelRoot32-Game-Engine",
+    "path": "src/graphics/DirtyGrid.cpp",
+    "birth_cx_max": 31,
+    "endpoint_cx_max": 90,
+    "birth_cx_sum": 57,
+    "endpoint_cx_sum": 118,
+    "age_days_at_wave1": 6.993981481481481
+   }
+  ],
+  "born_high": [
+   {
+    "slug": "AtomiJD_jdBasic",
+    "path": "src/vm.cpp",
+    "birth_cx_max": 2702,
+    "endpoint_cx_max": 2708,
+    "birth_cx_sum": 4625,
+    "endpoint_cx_sum": 4653,
+    "age_days_at_wave1": 1.026550925925926
+   },
+   {
+    "slug": "ekollof_xepher",
+    "path": "src/connection/iq_handler.inl",
+    "birth_cx_max": 1395,
+    "endpoint_cx_max": 2591,
+    "birth_cx_sum": 1395,
+    "endpoint_cx_sum": 2591,
+    "age_days_at_wave1": 16.544305555555557
+   },
+   {
+    "slug": "sciapp_gr",
+    "path": "lib/grm/src/grm/dom_render/updater.cxx",
+    "birth_cx_max": 2530,
+    "endpoint_cx_max": 2540,
+    "birth_cx_sum": 2530,
+    "endpoint_cx_sum": 2540,
+    "age_days_at_wave1": 34.06440972222222
+   },
+   {
+    "slug": "ekollof_xepher",
+    "path": "src/connection/message_handler.inl",
+    "birth_cx_max": 1512,
+    "endpoint_cx_max": 2229,
+    "birth_cx_sum": 1646,
+    "endpoint_cx_sum": 2371,
+    "age_days_at_wave1": 16.500613425925927
+   },
+   {
+    "slug": "leo-arch_clifm",
+    "path": "src/fast_magic.c",
+    "birth_cx_max": 549,
+    "endpoint_cx_max": 1539,
+    "birth_cx_sum": 1128,
+    "endpoint_cx_sum": 3162,
+    "age_days_at_wave1": 60.86276620370371
+   },
+   {
+    "slug": "infiniflow_infinity",
+    "path": "src/main/config_impl.cpp",
+    "birth_cx_max": 1494,
+    "endpoint_cx_max": 1494,
+    "birth_cx_sum": 1520,
+    "endpoint_cx_sum": 1520,
+    "age_days_at_wave1": 26.045833333333334
+   },
+   {
+    "slug": "AtomiJD_jdBasic",
+    "path": "src/graphics.cpp",
+    "birth_cx_max": 1316,
+    "endpoint_cx_max": 1316,
+    "birth_cx_sum": 1398,
+    "endpoint_cx_sum": 1398,
+    "age_days_at_wave1": 1.026550925925926
+   },
+   {
+    "slug": "ApexMarkdown_apex",
+    "path": "src/ast_terminal.c",
+    "birth_cx_max": 936,
+    "endpoint_cx_max": 990,
+    "birth_cx_sum": 1230,
+    "endpoint_cx_sum": 1887,
+    "age_days_at_wave1": 36.567650462962966
+   },
+   {
+    "slug": "optiscaler_OptiScaler",
+    "path": "OptiScaler/hooks/VulkanwDx12_Hooks.cpp",
+    "birth_cx_max": 830,
+    "endpoint_cx_max": 830,
+    "birth_cx_sum": 2240,
+    "endpoint_cx_sum": 2240,
+    "age_days_at_wave1": 2.3460069444444445
+   },
+   {
+    "slug": "sciapp_gr",
+    "path": "lib/grm/src/grm/dom_render/process_elements.cxx",
+    "birth_cx_max": 702,
+    "endpoint_cx_max": 702,
+    "birth_cx_sum": 5470,
+    "endpoint_cx_sum": 5487,
+    "age_days_at_wave1": 34.06440972222222
+   },
+   {
+    "slug": "sciapp_gr",
+    "path": "lib/grm/src/grm/dom_render/render_util.cxx",
+    "birth_cx_max": 621,
+    "endpoint_cx_max": 621,
+    "birth_cx_sum": 2514,
+    "endpoint_cx_sum": 2514,
+    "age_days_at_wave1": 34.06440972222222
+   },
+   {
+    "slug": "sciapp_gr",
+    "path": "lib/grm/src/grm/dom_render/process_attributes.cxx",
+    "birth_cx_max": 605,
+    "endpoint_cx_max": 605,
+    "birth_cx_sum": 1493,
+    "endpoint_cx_sum": 1518,
+    "age_days_at_wave1": 34.06440972222222
+   }
+  ]
+ },
+ "pure_age_at_least_1d": {
+  "n": 310,
+  "born_high": 270,
+  "born_high_share": 0.8709677419354839,
+  "grown_dirty": 40,
+  "birth_cx_max_median": 70.5,
+  "birth_cx_max_q90": 197.20000000000005,
+  "endpoint_cx_max_median": 72.0,
+  "age_days_median": 26.045833333333334
+ },
+ "pure_age_at_least_7d": {
+  "n": 259,
+  "born_high": 223,
+  "born_high_share": 0.861003861003861,
+  "grown_dirty": 36,
+  "birth_cx_max_median": 69.0,
+  "birth_cx_max_q90": 168.20000000000002,
+  "endpoint_cx_max_median": 72.0,
+  "age_days_median": 32.950509259259256
+ },
+ "pure_age_at_least_14d": {
+  "n": 235,
+  "born_high": 201,
+  "born_high_share": 0.8553191489361702,
+  "grown_dirty": 34,
+  "birth_cx_max_median": 66.0,
+  "birth_cx_max_q90": 168.6,
+  "endpoint_cx_max_median": 69.0,
+  "age_days_median": 33.914918981481485
+ },
+ "pure_age_at_least_30d": {
+  "n": 136,
+  "born_high": 114,
+  "born_high_share": 0.8382352941176471,
+  "grown_dirty": 22,
+  "birth_cx_max_median": 67.5,
+  "birth_cx_max_q90": 164.0,
+  "endpoint_cx_max_median": 73.5,
+  "age_days_median": 51.307297453703704
+ }
+}
