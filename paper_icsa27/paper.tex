@@ -1,0 +1,361 @@
+\documentclass[10pt,conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,breaklines=true,
+  breakatwhitespace=false,postbreak=\mbox{$\hookrightarrow$\space},
+  frame=single,framerule=0.3pt,xleftmargin=2pt,xrightmargin=2pt,
+  aboveskip=4pt,belowskip=4pt,literate={→}{{$\rightarrow$}}1}
+
+\newcommand{\tool}{\textsc{Archcheck}}
+\newcommand{\cmd}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{Archcheck: Gating Include Cycles in C++ Pull Requests: A Reproducible Case from gRPC}
+
+\author{\IEEEauthorblockN{Sergey Blekher}
+\IEEEauthorblockA{Independent Researcher\\
+Haifa, Israel\\
+sergey.blekher@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+A C++ change can compile and pass its tests while adding an include that
+closes a cycle between headers. \tool{} is an open-source tool that builds
+the include graph from source text, without a build or
+\cmd{compile\_commands.json}, and applies the C++ Core Guidelines rule SF.9
+(no cyclic dependencies among source files) in continuous integration. In
+its revision-comparison mode, a new or grown cycle fails the job; other
+findings are reported as advisories. We demonstrate version 0.1.8 on gRPC.
+Two headers, \cmd{alts\_tsi\_handshaker.h} and
+\cmd{alts\_handshaker\_client.h}, included each other from November 2018
+until August 2026, for 23{,}681 commits. On the 2{,}837-file graph \tool{}
+reports this cycle as the only blocking finding, in about one second. The
+cycle was broken upstream by removing an unused include (grpc/grpc\#43010).
+Comparing revisions, the tool fails the 2018 commit that created the cycle
+and passes the 2026 commit that removed it. A script reproduces seven
+observations against pinned commits and a pinned container image; an
+optional C++17 syntax check confirms that the removed include was not needed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+software architecture conformance, architecture erosion, C++, include
+dependencies, continuous integration, static analysis
+\end{IEEEkeywords}
+
+\section{Description}
+
+\subsection{Name, background and motivation}
+
+\tool{} (\url{https://github.com/blurman-ai/archcheck}, Apache-2.0) checks
+architectural rules of C and C++ code bases in CI. The author started it
+while developing a C++ simulator with coding agents, which made changes
+faster than the author could inspect their effect on dependencies between
+subsystems~\cite{blekher2026blog}.
+
+Architecture erosion accumulates through small changes that each look
+reasonable locally~\cite{desilva2012erosion}. In C++ part of the
+architecture is physical: which headers a component needs in order to
+compile. Lakos describes cyclic physical dependencies as an obstacle to
+understanding, testing and reusing components in isolation~\cite{lakos1996};
+the C++ Core Guidelines advise against them in rule SF.9~\cite{coreguidelines}.
+The compiler does not check the rule: with include guards or
+\cmd{\#pragma once} a cycle compiles.
+
+We used \tool{} as the measuring instrument in a study of 484{,}500 commits
+in 1{,}188 C++ repositories~\cite{blekher2026iccq}. After matching commits
+by size within repositories, AI-attributed commits showed no higher drift
+in any category. After agent adoption, however, repositories merged
+1.38$\times$ more pull requests relative to placebo repositories, while
+human review comments per pull request fell to 0.73$\times$. Review alone is
+then less likely to catch a new include cycle, so we check SF.9 in CI on
+every pull request.
+
+\subsection{Novelty and usability}
+
+\tool{} differs from general dependency-analysis suites in three respects.
+First, it needs no build: a preprocessor-level scanner resolves quoted and
+angle-bracket includes against the source tree, so the tool also runs on
+historical commits that no longer build. Second, only SF.9 cycles and
+case-mismatched includes (which break case-sensitive file systems) fail a
+whole-tree run. Deep include chains and high fan-in (``god'') headers are
+advisories, because their thresholds are a matter of judgment. Third,
+\cmd{archcheck --diff A..B} builds the include graphs of two git revisions
+and fails only when B adds or grows a cycle or adds a god header, so a
+repository with existing debt can adopt the gate. A stored baseline serves
+the same purpose for whole-tree runs. Each rule cites its source (Core
+Guidelines, Lakos, Martin). Output is deterministic and available as text,
+JSON and Markdown.
+
+A coding agent can run the same command before submitting a change; the CI
+job then applies the rule independently of the agent.
+
+\subsection{Scope}
+
+\tool{} analyses the include graph of C and C++ sources and reports
+advisory drift signals: new code clones, growth in cognitive
+complexity~\cite{campbell2018}, boolean flag parameters and cross-module
+coupling. It is not a linter, bug finder, formatter or include optimiser
+such as include-what-you-use. It reports that a cycle exists and where, not
+which edge to remove. Declarative module and layer rules are parsed and
+validated; their enforcement is planned for v0.2.
+
+\section{Technical Details}
+
+\subsection{Design and dependencies}
+
+The pipeline is \emph{scan $\rightarrow$ graph $\rightarrow$ rules
+$\rightarrow$ report}. The scanner discovers source files, tokenises
+preprocessor directives, distinguishes include guards from real
+conditional blocks, and resolves each directive to a file node. The graph
+stage stores adjacency lists, computes strongly connected components with an
+iterative Tarjan algorithm~\cite{tarjan1972}, and derives include depths on
+the condensation, so that every cycle counts as one node. Each rule is one
+class in one file, registered in a static table; a gate policy maps rule
+identifiers to \emph{gating} or \emph{advisory}. The diff mode reads both
+revisions' blobs through \cmd{git} and compares the two graphs: added and
+removed edges, grown SCCs (by membership, not only by size), new god headers
+and new cross-area dependencies.
+
+Version~0.1.8, used here, has about 13{,}500 lines of C++20 in 123 files,
+675 test cases (Catch2) and fixture projects with known pass/fail
+outcomes. Its only third-party library is \emph{rapidyaml} for the
+configuration file. Releases ship a fully static Linux x86\_64 binary and a
+38\,MB Alpine container image that adds \cmd{git} for the diff mode. Exit
+codes are a stable contract: 0~pass, 1~gating violation, 2~configuration
+error, 3~internal error.
+
+\subsection{Running example: gRPC}
+
+On gRPC at commit \cmd{76b0613} (August 2026) a whole-tree run prints about
+6{,}900 findings, of which exactly one gates (most of the rest are notes on
+includes that do not resolve in a source checkout; see Section~V):
+
+\begin{lstlisting}
+$ archcheck .
+src/core/tsi/alts/handshaker/alts_handshaker_client.h: [SF.9] cycle:
+  .../alts_handshaker_client.h → .../alts_tsi_handshaker.h
+  → .../alts_handshaker_client.h
+...
+6918 violation(s) (UNRESOLVED_LOCAL_INCLUDE: 5474, FUNC.COGNITIVE_
+COMPLEXITY: 100, Lakos.ChainLength: 1283, Lakos.GodHeader: 50,
+SF.8: 10, SF.9: 1)
+note: 6917 advisory finding(s) reported, not gated ...
+$ echo $?
+1
+\end{lstlisting}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  hdr/.style={draw,rounded corners=2pt,inner sep=4pt,minimum width=3.6cm,font=\ttfamily\scriptsize},
+  >={Stealth[length=5pt]}]
+\node[hdr] (c) {alts\_handshaker\_client.h};
+\node[hdr,below=1.1cm of c] (t) {alts\_tsi\_handshaker.h};
+\draw[->,thick] ([xshift=-0.6cm]c.south) -- node[left,align=right]{kept} ([xshift=-0.6cm]t.north);
+\draw[->,thick,dashed,red!70!black] ([xshift=0.6cm]t.north) -- node[right,align=left]{unused; removed in\\\texttt{179ffc6} (2026-08-26)} ([xshift=0.6cm]c.south);
+\end{tikzpicture}
+\caption{The SF.9 cycle in gRPC's ALTS handshaker. Both edges were added in
+\texttt{cd768ec} (2018-11-01); the dashed one was removed upstream 23{,}681
+commits later.}
+\label{fig:cycle}
+\end{figure}
+
+\noindent Both directives sit at top level, inside nothing but the include
+guard (Fig.~\ref{fig:cycle}): \cmd{alts\_handshaker\_client.h} includes \cmd{alts\_tsi\_handshaker.h}
+and vice versa. \tool{} does not say which edge to cut; manual inspection
+showed that the second one was unused: \cmd{alts\_tsi\_handshaker.h}
+references no declaration from the client header. The artifact's optional compile step
+confirms this on both revisions (Section~III). Removing that
+one line, merged as gRPC commit \cmd{179ffc6}, empties the gate, and the diff
+mode summarises the change as a single removed edge:
+
+\begin{lstlisting}
+$ archcheck --diff 76b0613..179ffc6 .
+baseline_nodes: 2837   current_nodes: 2837
+added_edges: 0   removed_edges: 1   grown_cycles: 0
+removed (advisory):
+  - .../alts_tsi_handshaker.h -> .../alts_handshaker_client.h
+gate: ok (gating: cycles, god-headers)
+\end{lstlisting}
+
+\noindent Run in the other direction, as if a pull request re-added the
+include, the same command fails:
+
+\begin{lstlisting}
+$ archcheck --diff 179ffc6..76b0613 .
+added_edges: 1   removed_edges: 0   grown_cycles: 1
+grown_cycles (gating):
+  * size 0 -> 2 (2 members)
+      src/core/tsi/alts/handshaker/alts_handshaker_client.h
+      src/core/tsi/alts/handshaker/alts_tsi_handshaker.h
+gate: fail (gating: cycles, god-headers)
+\end{lstlisting}
+
+\section{Usage Instructions}
+
+The tool is installed from a release binary (checksummed) or run as
+\cmd{ghcr.io/blurman-ai/archcheck}. The three everyday commands are
+\cmd{archcheck <dir>} (whole-tree check), \cmd{archcheck --diff
+origin/main..HEAD .} (pull-request gate) and
+\cmd{archcheck --save-baseline}/\cmd{--baseline} (freeze existing debt). A
+minimal pull-request gate for GitHub Actions is:
+
+\begin{lstlisting}[language={}]
+on: pull_request
+jobs:
+  archcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # --diff needs both revisions
+      - run: >
+          docker run --rm -v "$PWD:/work"
+          ghcr.io/blurman-ai/archcheck:0.1.8
+          --diff origin/${{ github.base_ref }}..HEAD .
+\end{lstlisting}
+
+\noindent A pinned, checksummed binary install and a \cmd{--format=md} mode
+for pull-request comments are documented in the repository.
+
+The artifact for this paper is the directory \cmd{paper\_icsa27/example/}
+of the repository. Its script \cmd{reproduce.sh} needs only \cmd{git} and
+Docker. It fetches four gRPC commits as two depth-2 snapshots, runs the
+container image pinned by digest (tag 0.1.8) for the seven steps of
+Table~\ref{tab:timeline}, and compares each result with a stored expected
+output, printing \texttt{MATCH} or \texttt{MISMATCH}. A full run takes about
+one minute. The expected outputs were cross-checked against runs on a full,
+non-shallow clone of gRPC; they differ only in how the revisions are
+spelled. With \cmd{--compile}, the script also runs C++17 syntax-only
+checks with the host compiler at both revisions: \cmd{alts\_tsi\_handshaker.h}
+included first in its own translation unit, and \cmd{alts\_tsi\_handshaker.cc},
+against the Abseil commit that gRPC pins as a submodule. Both pass after the
+include is removed. On acceptance the artifact will be archived on Zenodo with a DOI,
+as was done for our previous study~\cite{blekher2026zenodo}.
+
+\section{Evaluation and Use Cases}
+
+\subsection{The life of one cycle}
+
+We located the commit that created the cycle with \cmd{git log -G} on both
+headers and confirmed it with the tool itself.
+Table~\ref{tab:timeline} lists the seven reproduced observations. Commit
+\cmd{cd768ec} (``use gRPC thread model'', 1~November~2018) added 25 include
+edges, among them both halves of the cycle. The diff mode over that commit
+reports \emph{grown\_cycles: size 0 $\rightarrow$ 2} and fails, so a CI gate
+would have failed on that change. The cycle remained for 23{,}681 commits,
+until the 2026 fix. The same 2018 diff also lists, as advisories,
+a copied 18-line block in \cmd{alts\_handshaker\_client.cc}, four boolean
+flag parameters and three new boolean struct fields.
+
+\begin{table}[t]
+\caption{Seven reproduced observations (archcheck 0.1.8, gRPC).}
+\label{tab:timeline}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Step & Revision(s) & Result & Exit\\
+\midrule
+check & \cmd{b741454} (2018, parent) & no cycle & 0\\
+check & \cmd{cd768ec} (2018-11-01) & SF.9 cycle (2 headers) & 1\\
+diff  & \cmd{b741454..cd768ec} & grown cycle 0$\rightarrow$2, fail & 1\\
+check & \cmd{76b0613} (2026-08) & same cycle, only gating finding & 1\\
+check & \cmd{179ffc6} (fix, \#43010) & no cycle & 0\\
+diff  & \cmd{76b0613..179ffc6} & 1 edge removed, ok & 0\\
+diff  & \cmd{179ffc6..76b0613} & grown cycle 0$\rightarrow$2, fail & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Run time and findings}
+
+A whole-tree run on the 2{,}837-file gRPC graph takes 1.2--1.3\,s of wall
+time on a 20-core workstation, including container start-up, so no caching is needed in a pull-request pipeline. Of 6{,}918 findings on
+the 2026 tree, one gates; it led to an accepted upstream change. The gating result and the counts of chain-length,
+god-header, SF.8 and complexity findings were identical in every environment
+we tried (container or static binary, git clone or release tarball); the
+number of unresolved-include notes was not (Section~V). The advisories stay available
+(1{,}283 deep include chains, 50 god headers) without failing the job.
+
+\subsection{Further use}
+
+The same workflow produced an accepted fix in Apache Traffic Server, where an
+unused \cmd{RemapProcessor.h} include was removed from \cmd{RemapPlugins.h}
+(apache/trafficserver\#13403, merged July 2026); a cycle between RocksDB's
+public \cmd{db.h} and an experimental header is under review. The repository
+documents further pinned cycles in folly and RocksDB, each with both include
+lines and the counter-argument a maintainer might raise, and a case study of
+an application project whose author merged the suggested fixes. At scale,
+\tool{} replayed 484{,}500 commits of 1{,}188 repositories for our study of
+architectural drift under AI-assisted development~\cite{blekher2026iccq}.
+
+\section{Discussion}
+
+\subsection{Research questions enabled}
+
+Because the tool replays any commit without building it, it supports
+questions about \emph{when} physical architecture erodes: which kinds of
+change create cycles, how long they survive, whether coding agents
+propagate existing dependency debt or introduce new debt, and whether a
+regression gate changes what gets merged. The gRPC example can also be
+used in teaching: students reproduce a dependency violation in code that
+compiles and verify that a one-line change removes it.
+
+\subsection{Limitations}
+
+The scanner is not a compiler. Includes under real conditional compilation,
+macro-computed include names and headers generated at build time are not
+modelled exactly. Of the 5{,}474 unresolved-include notes on gRPC, 2{,}841
+point into Abseil, a git submodule absent from the checkout, and 2{,}054 into
+upb, which gRPC vendors under \cmd{third\_party/} and \tool{}
+excludes as third-party code; only 395 name generated protocol headers. They
+are advisory, but a cycle that passes through unscanned code would be
+missed. Their count also depends on scan context: when the checkout sits
+inside another git work tree, release 0.1.8 treats gRPC's checked-in
+generated upb sources differently and reports 3{,}197 instead, a defect to be
+fixed in the next release; the gate is unaffected. Whether an edge is removable is a human
+judgment: \tool{} reports the cycle, not the fix. For gRPC the choice was
+made by inspection and is now backed by the artifact's compile check. Because depths are computed
+on the condensed graph, breaking a cycle can lengthen a reported chain; in
+gRPC two headers' advisory depths grew by one after the fix. An early version treated every include
+inside an include guard as conditional and therefore suppressed real cycles,
+including this one, until the bug was found and fixed.
+One confirmed cycle says nothing about
+the tool's precision or recall over a population of findings. It does not
+mean that the gRPC project has adopted \tool{}; the fix was an outside
+contribution. Nor does it show that teams using the gate accumulate less
+drift; that requires a controlled adoption study.
+
+\subsection{Future extensions}
+
+Version 0.2 is planned to add a libclang backend for semantic rules, enforcement of
+declarative module and layer rules, and SARIF output. We also plan to
+suggest the cheapest edge to cut in a cycle, using symbol usage, which would
+automate the manual step of the gRPC fix.
+
+\section*{Acknowledgment}
+We thank the gRPC and Apache Traffic Server maintainers for reviewing and
+merging the changes discussed here. Claude (Anthropic), a generative AI
+assistant, was used to draft and edit this manuscript and to build and run
+the reproduction artifact. All tool outputs, counts and dates reported here
+come from recorded runs of the pinned artifact on pinned commits; the author
+reviewed the text and is responsible for its content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

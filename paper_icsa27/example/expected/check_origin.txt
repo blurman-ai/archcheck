@@ -1,0 +1,3 @@
+src/core/tsi/alts/handshaker/alts_handshaker_client.h: [SF.9] cycle: src/core/tsi/alts/handshaker/alts_handshaker_client.h → src/core/tsi/alts/handshaker/alts_tsi_handshaker.h → src/core/tsi/alts/handshaker/alts_handshaker_client.h
+707 violation(s) (UNRESOLVED_LOCAL_INCLUDE: 95, FUNC.COGNITIVE_COMPLEXITY: 34, Lakos.ChainLength: 560, Lakos.GodHeader: 12, SF.8: 5, SF.9: 1)
+exit=1

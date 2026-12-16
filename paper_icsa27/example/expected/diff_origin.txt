@@ -1,0 +1,63 @@
+baseline_ref:   b741454fe45e1a868ff967c557be9caddc3a569a
+current_ref:    cd768ec12aaf6b3d2090f8a32f259ad140006488
+diff_mode:      memory
+baseline_nodes: 1148
+current_nodes:  1148
+added_edges:    25
+removed_edges:  0
+grown_cycles:   1
+new_area_deps:  0
+
+added (advisory):
+  + src/core/tsi/alts/handshaker/alts_handshaker_client.cc  ->  src/core/lib/surface/call.h
+  + src/core/tsi/alts/handshaker/alts_handshaker_client.cc  ->  src/core/lib/surface/channel.h
+  + src/core/tsi/alts/handshaker/alts_handshaker_client.cc  ->  src/core/tsi/alts/handshaker/alts_shared_resource.h
+  + src/core/tsi/alts/handshaker/alts_handshaker_client.cc  ->  src/core/tsi/alts/handshaker/alts_tsi_handshaker_private.h
+  + src/core/tsi/alts/handshaker/alts_handshaker_client.cc  ->  src/core/tsi/alts/handshaker/alts_tsi_utils.h
+  + src/core/tsi/alts/handshaker/alts_handshaker_client.h  ->  include/grpc/byte_buffer_reader.h
+  + src/core/tsi/alts/handshaker/alts_handshaker_client.h  ->  src/core/lib/iomgr/closure.h
+  + src/core/tsi/alts/handshaker/alts_handshaker_client.h  ->  src/core/lib/iomgr/pollset_set.h
+  + src/core/tsi/alts/handshaker/alts_handshaker_client.h  ->  src/core/tsi/alts/handshaker/alts_tsi_handshaker.h
+  + src/core/tsi/alts/handshaker/alts_handshaker_client.h  ->  src/core/tsi/transport_security_interface.h
+  + src/core/tsi/alts/handshaker/alts_shared_resource.cc  ->  include/grpc/support/log.h
+  + src/core/tsi/alts/handshaker/alts_shared_resource.cc  ->  include/grpc/support/port_platform.h
+  + src/core/tsi/alts/handshaker/alts_shared_resource.cc  ->  src/core/tsi/alts/handshaker/alts_handshaker_client.h
+  + src/core/tsi/alts/handshaker/alts_shared_resource.cc  ->  src/core/tsi/alts/handshaker/alts_shared_resource.h
+  + src/core/tsi/alts/handshaker/alts_shared_resource.h  ->  include/grpc/grpc.h
+  + src/core/tsi/alts/handshaker/alts_shared_resource.h  ->  include/grpc/support/port_platform.h
+  + src/core/tsi/alts/handshaker/alts_shared_resource.h  ->  include/grpc/support/sync.h
+  + src/core/tsi/alts/handshaker/alts_shared_resource.h  ->  src/core/lib/gprpp/thd.h
+  + src/core/tsi/alts/handshaker/alts_shared_resource.h  ->  src/core/lib/iomgr/pollset_set.h
+  + src/core/tsi/alts/handshaker/alts_shared_resource.h  ->  src/core/lib/surface/completion_queue.h
+  + src/core/tsi/alts/handshaker/alts_tsi_handshaker.cc  ->  include/grpc/support/string_util.h
+  + src/core/tsi/alts/handshaker/alts_tsi_handshaker.cc  ->  src/core/lib/iomgr/closure.h
+  + src/core/tsi/alts/handshaker/alts_tsi_handshaker.cc  ->  src/core/tsi/alts/handshaker/alts_shared_resource.h
+  + src/core/tsi/alts/handshaker/alts_tsi_handshaker.h  ->  src/core/tsi/alts/handshaker/alts_handshaker_client.h
+  + src/core/tsi/alts/handshaker/alts_tsi_handshaker.h  ->  src/core/tsi/alts/handshaker/alts_handshaker_service_api_util.h
+
+grown_cycles (gating):
+  * size 0 -> 2 (2 members)
+      src/core/tsi/alts/handshaker/alts_handshaker_client.h
+      src/core/tsi/alts/handshaker/alts_tsi_handshaker.h
+
+nccd_grown (advisory): +0.00308463
+
+gate: fail (gating: cycles, god-headers)
+
+local complexity drift (advisory):
+  src/core/tsi/alts/handshaker/alts_tsi_handshaker.cc:275: DRIFT.LOCAL_COMPLEXITY - function 'handshaker_next' grew local complexity from 13 to 19 (+6)
+  net complexity delta: +41 (improvements: -2)
+
+new-clone drift (advisory):
+  src/core/tsi/alts/handshaker/alts_handshaker_client.cc:259: DRIFT.NEW_CLONE - copy-paste introduced (STRUCTURAL): lines 259-276 - clone of src/core/tsi/alts/handshaker/alts_handshaker_client.cc:312-329
+
+flag-argument drift (advisory):
+  src/core/tsi/alts/handshaker/alts_handshaker_client.cc:102: ARG.1.flag_argument_signature - function 'alts_handshaker_client_handle_response' takes a boolean flag parameter 'is_ok'
+  src/core/tsi/alts/handshaker/alts_handshaker_client.cc:183: ARG.1.flag_argument_signature - function 'make_grpc_call' takes a boolean flag parameter 'is_start'
+  src/core/tsi/alts/handshaker/alts_tsi_handshaker.cc:199: ARG.1.flag_argument_signature - function 'alts_tsi_handshaker_result_create' takes a boolean flag parameter 'is_client'
+  src/core/tsi/alts/handshaker/alts_tsi_handshaker.cc:240: ARG.1.flag_argument_signature - function 'init_shared_resources' takes a boolean flag parameter 'use_dedicated_cq'
+
+bool-field accretion (advisory):
+  src/core/tsi/alts/handshaker/alts_handshaker_client.cc:78: DRIFT.BOOL_FIELD_ACCRETION - struct 'alts_grpc_handshaker_client' accreted 1 bool field(s): is_client
+  src/core/tsi/alts/handshaker/alts_tsi_handshaker.cc:53: DRIFT.BOOL_FIELD_ACCRETION - struct 'alts_tsi_handshaker' accreted 2 bool field(s): has_created_handshaker_client, use_dedicated_cq
+exit=1

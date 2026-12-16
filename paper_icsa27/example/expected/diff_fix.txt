@@ -1,0 +1,15 @@
+baseline_ref:   76b0613cc8f5422e071dccb7f06cb1c4767d76d5
+current_ref:    179ffc6bd937212efd05a16ff5bf60d1d7442a9e
+diff_mode:      memory
+baseline_nodes: 2837
+current_nodes:  2837
+added_edges:    0
+removed_edges:  1
+grown_cycles:   0
+new_area_deps:  0
+
+removed (advisory):
+  - src/core/tsi/alts/handshaker/alts_tsi_handshaker.h  ->  src/core/tsi/alts/handshaker/alts_handshaker_client.h
+
+gate: ok (gating: cycles, god-headers)
+exit=0

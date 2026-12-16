@@ -1,0 +1,2 @@
+706 violation(s) (UNRESOLVED_LOCAL_INCLUDE: 95, FUNC.COGNITIVE_COMPLEXITY: 34, Lakos.ChainLength: 560, Lakos.GodHeader: 12, SF.8: 5)
+exit=0
